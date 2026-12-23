@@ -1,0 +1,32 @@
+
+.student-details {
+  margin-top: 35px;
+  padding: 28px;
+  background: var(--details-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 15px;
+  transition: all 0.3s ease;
+}
+
+.student-details:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 25px var(--shadow-color);
+}
+
+.student-details h2 {
+  color: #22c55e;
+  font-size: 22px;
+  margin-bottom: 22px;
+}
+
+.student-info {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  color: var(--text-color);
+  overflow-wrap: anywhere;
+}
+
+.student-info strong {
+  color: var(--text-color);
+}

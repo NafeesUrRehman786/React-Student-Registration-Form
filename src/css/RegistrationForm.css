@@ -1,0 +1,174 @@
+
+.registration-container {
+  width: 100%;
+  max-width: 650px;
+  margin: 40px auto;
+  padding: 45px;
+  background: var(--card-bg);
+  color: var(--text-color);
+  border: 1px solid var(--border-color);
+  border-radius: 22px;
+  box-shadow: 0 20px 60px var(--shadow-color);
+  transition: all 0.35s ease;
+}
+
+.registration-container:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 28px 65px var(--shadow-color);
+}
+
+.registration-header {
+  text-align: center;
+  margin-bottom: 38px;
+}
+
+.registration-header h1 {
+  font-size: 32px;
+  font-weight: 750;
+  margin-bottom: 12px;
+  color: var(--text-color);
+}
+
+.registration-header p {
+  color: var(--muted-color);
+  font-size: 15px;
+}
+
+.form-group select {
+  width: 100%;
+  padding: 15px;
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+  outline: none;
+  background: var(--input-bg);
+  color: var(--text-color);
+  transition: all 0.3s ease;
+}
+
+.gender-options {
+  display: flex;
+  gap: 30px;
+  margin-top: 10px;
+}
+
+.gender-options label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+}
+
+.gender-options input {
+  accent-color: #2563eb;
+  cursor: pointer;
+}
+
+.register-btn {
+  width: 100%;
+  padding: 16px;
+  margin-top: 10px;
+  border: none;
+  border-radius: 11px;
+  background: linear-gradient(135deg, #2563eb, #6366f1);
+  color: white;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.register-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 22px rgba(37, 99, 235, 0.3);
+}
+
+.register-btn:active {
+  transform: scale(0.98);
+}
+
+.error-message {
+  color: #ef4444;
+  font-size: 12px;
+  margin: -10px 0 12px;
+}
+
+.form-group .error-message {
+  margin: 0;
+}
+
+@media (max-width: 600px) {
+  .registration-container {
+    padding: 25px 20px;
+  }
+
+  .registration-header h1 {
+    font-size: 25px;
+  }
+
+  .gender-options {
+    gap: 15px;
+    flex-wrap: wrap;
+  }
+}
+
+/* Borders around each section */
+.registration-container { border: 2px solid #93c5fd; }
+.registration-container:hover { border-color: #3b82f6; }
+
+.registration-header,
+.registration-container .form-group {
+  padding: 16px;
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+}
+
+.registration-header { margin-bottom: 23px; }
+
+/* Hover effects */
+.registration-header,
+.registration-container .form-group,
+.gender-options label {
+  transition: border-color 0.25s ease, box-shadow 0.25s ease,
+    background-color 0.25s ease, transform 0.25s ease;
+}
+
+.registration-header:hover,
+.registration-container .form-group:hover,
+.registration-container .form-group:focus-within {
+  border-color: #3b82f6;
+  box-shadow: 0 6px 18px var(--shadow-color);
+}
+
+.registration-container .form-group:hover { transform: translateY(-2px); }
+
+.gender-options label {
+  padding: 8px 14px;
+  border: 1px solid var(--border-color);
+  border-radius: 20px;
+}
+
+.gender-options label:hover {
+  border-color: #3b82f6;
+  background-color: #eff6ff;
+}
+
+.student-details { border: 2px solid #86efac; }
+.student-details:hover { border-color: #22c55e; }
+
+.student-info p {
+  padding: 10px 12px;
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  background: var(--card-bg);
+  transition: border-color 0.25s ease, transform 0.25s ease;
+}
+
+.student-info p:hover {
+  border-color: #22c55e;
+  transform: translateX(4px);
+}
+
+.register-btn:focus-visible {
+  outline: 3px solid #1e3a8a;
+  outline-offset: 2px;
+}
