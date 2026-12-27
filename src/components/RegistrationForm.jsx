@@ -1,21 +1,34 @@
 
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import FormInput from './FormInput'
 import StudentDetails from './StudentDetails'
 import '../css/RegistrationForm.css'
 
 function RegistrationForm() {
 
-  const [form, setForm] = useState({
+  const initialForm = {
     name: '',
     email: '',
     phone: '',
     course: '',
     gender: ''
+  }
+
+  // Load students from LocalStorage
+  const [students, setStudents] = useState(() => {
+    const savedStudents = localStorage.getItem('students')
+    return savedStudents ? JSON.parse(savedStudents) : []
   })
 
+  const [form, setForm] = useState(initialForm)
   const [errors, setErrors] = useState({})
-  const [student, setStudent] = useState(null)
+  const [isEditing, setIsEditing] = useState(false)
+  const [editId, setEditId] = useState(null)
+
+  // Save students whenever students state changes
+  useEffect(() => {
+    localStorage.setItem('students', JSON.stringify(students))
+  }, [students])
 
   const handleChange = (e) => {
     const { name, value } = e.target
@@ -48,16 +61,62 @@ function RegistrationForm() {
     setErrors(newErrors)
 
     if (Object.keys(newErrors).length === 0) {
-      setStudent({ ...form })
 
-      setForm({
-        name: '',
-        email: '',
-        phone: '',
-        course: '',
-        gender: ''
-      })
+      if (isEditing) {
+        // Update existing student
+        setStudents(students.map((student) =>
+          student.id === editId
+            ? { ...form, id: editId }
+            : student
+        ))
+
+      } else {
+        // Add new student
+        const newStudent = {
+          ...form,
+          id: Date.now()
+        }
+
+        setStudents([...students, newStudent])
+      }
+
+      setForm(initialForm)
+      setIsEditing(false)
+      setEditId(null)
+      setErrors({})
     }
+  }
+
+  // Edit student
+  const handleEdit = (student) => {
+    setForm({
+      name: student.name,
+      email: student.email,
+      phone: student.phone,
+      course: student.course,
+      gender: student.gender
+    })
+
+    setIsEditing(true)
+    setEditId(student.id)
+    setErrors({})
+  }
+
+  // Delete student
+  const handleDelete = (id) => {
+    setStudents(students.filter((student) => student.id !== id))
+
+    if (editId === id) {
+      handleCancel()
+    }
+  }
+
+  // Cancel editing
+  const handleCancel = () => {
+    setForm(initialForm)
+    setIsEditing(false)
+    setEditId(null)
+    setErrors({})
   }
 
   return (
@@ -163,12 +222,33 @@ function RegistrationForm() {
         </div>
 
         <button type="submit" className="register-btn">
-          Register Student
+          {isEditing ? 'Update Student' : 'Register Student'}
         </button>
+
+        {isEditing && (
+          <button
+            type="button"
+            className="register-btn"
+            onClick={handleCancel}
+          >
+            Cancel
+          </button>
+        )}
 
       </form>
 
-      {student && <StudentDetails student={student} />}
+      {students.length > 0 && (
+        <div className="students-list">
+          {students.map((student) => (
+            <StudentDetails
+              key={student.id}
+              student={student}
+              onEdit={handleEdit}
+              onDelete={handleDelete}
+            />
+          ))}
+        </div>
+      )}
 
     </div>
   )

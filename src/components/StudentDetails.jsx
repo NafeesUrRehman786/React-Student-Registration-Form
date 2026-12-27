@@ -1,7 +1,7 @@
 
 import '../css/StudentDetails.css'
 
-function StudentDetails({ student }) {
+function StudentDetails({ student, onEdit, onDelete }) {
 
   return (
     <div className="student-details">
@@ -15,6 +15,22 @@ function StudentDetails({ student }) {
         <p><strong>Course:</strong> {student.course}</p>
         <p><strong>Gender:</strong> {student.gender}</p>
       </div>
+
+      <button
+        type="button"
+        className="register-btn"
+        onClick={() => onEdit(student)}
+      >
+        Edit Student
+      </button>
+
+      <button
+        type="button"
+        className="register-btn"
+        onClick={() => onDelete(student.id)}
+      >
+        Delete Student
+      </button>
 
     </div>
   )
